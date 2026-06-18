@@ -10,50 +10,77 @@
    GLOBAL DESIGN TOKENS
    ========================================================================== */
 :root {
-    /* Brand Colors */
-    --primary: #0FA4AF;
+    /* Color Palette Bases */
+    --color-primary: #0FA4AF;
+    --color-primary-dark: #024950;
+    --color-primary-light: #AFDDE5;
+    --color-accent: #964734;
+    --color-accent-light: #E07A5F;
+    --color-bg: #003135;
+    --color-text-muted: #80A1A5;
+    --color-success: #10B981;
+    --color-danger: #EF4444;
+    --color-warning: #F59E0B;
+
+    /* RGB Components (for opacity adjustments) */
+    --primary-rgb: 15, 164, 175;
+    --primary-dark-rgb: 2, 73, 80;
+    --primary-light-rgb: 175, 221, 229;
+    --accent-rgb: 150, 71, 52;
+    --danger-rgb: 239, 68, 68;
+    --success-rgb: 16, 185, 129;
+    --warning-rgb: 245, 158, 11;
+    --surface-rgb: var(--primary-dark-rgb);
+
+    /* Brand Colors (Semantic variables using references) */
+    --primary: var(--color-primary);
     /* Vibrant Teal */
-    --primary-dark: #024950;
+    --primary-dark: var(--color-primary-dark);
     /* Primary Dark Teal */
-    --primary-light: #AFDDE5;
+    --primary-light: var(--color-primary-light);
     /* Light Accent Aqua */
-    --primary-glow: rgba(15, 164, 175, 0.15);
-    --secondary: #024950;
+    --primary-glow: rgba(var(--primary-rgb), 0.15);
+    --secondary: var(--color-primary-dark);
     /* Dark Teal Surface */
-    --accent: #964734;
+    --accent: var(--color-accent);
     /* Terracotta Accent */
-    --success: #10B981;
-    --danger: #EF4444;
-    --warning: #F59E0B;
+    --accent-light: var(--color-accent-light);
+    --success: var(--color-success);
+    --danger: var(--color-danger);
+    --danger-hover: #B91C1C;
+    --danger-dark: #7F1D1D;
+    --danger-dark-rgb: 127, 29, 29;
+    --danger-darker: #450A0A;
+    --warning: var(--color-warning);
     --mod-update: var(--accent);
 
     /* Surface & Text */
-    --bg: #003135;
+    --bg: var(--color-bg);
     /* Deep Dark Teal Background */
-    --surface: #024950;
+    --surface: var(--color-primary-dark);
     /* Dark Teal Card Surface */
-    --surface-light: #AFDDE5;
+    --surface-light: var(--color-primary-light);
     /* Pale Aqua Light Surface */
     --text: #FFFFFF;
     /* White Text */
-    --text-secondary: #AFDDE5;
+    --text-secondary: var(--color-primary-light);
     /* Light Aqua Secondary Text */
-    --text-muted: #80A1A5;
+    --text-muted: var(--color-text-muted);
     /* Slate Teal Muted Text */
-    --border: rgba(15, 164, 175, 0.2);
+    --border: rgba(var(--primary-rgb), 0.2);
     /* Soft Teal Borders */
-    --gray: #80A1A5;
+    --gray: var(--color-text-muted);
 
     /* Glass */
-    --glass: rgba(2, 73, 80, 0.65);
-    --glass-border: rgba(15, 164, 175, 0.25);
+    --glass: rgba(var(--surface-rgb), 0.65);
+    --glass-border: rgba(var(--primary-rgb), 0.25);
 
     /* Shadows */
     --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
     --shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
     --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.4);
     --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.5);
-    --shadow-hover: 0 12px 35px rgba(15, 164, 175, 0.25);
+    --shadow-hover: 0 12px 35px rgba(var(--primary-rgb), 0.25);
 
     /* Motion */
     --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -65,20 +92,21 @@
 
 /* Scoped variables for the dark navy query dashboard command center */
 body.page-query {
-    --primary: #0FA4AF;
-    --primary-dark: #024950;
-    --primary-glow: rgba(15, 164, 175, 0.2);
-    --secondary: #AFDDE5;
-    --accent: #964734;
+    --primary: var(--color-primary);
+    --primary-dark: var(--color-primary-dark);
+    --primary-glow: rgba(var(--primary-rgb), 0.2);
+    --secondary: var(--color-primary-light);
+    --accent: var(--color-accent);
     --bg: #002225;
     /* Darker background for query portal */
     --surface: #023B41;
+    --surface-rgb: 2, 59, 65;
     --text: #FFFFFF;
-    --text-secondary: #AFDDE5;
-    --text-muted: #80A1A5;
-    --border: rgba(15, 164, 175, 0.15);
-    --glass: rgba(2, 59, 65, 0.7);
-    --glass-border: rgba(15, 164, 175, 0.2);
+    --text-secondary: var(--color-primary-light);
+    --text-muted: var(--color-text-muted);
+    --border: rgba(var(--primary-rgb), 0.15);
+    --glass: rgba(var(--surface-rgb), 0.7);
+    --glass-border: rgba(var(--primary-rgb), 0.2);
 }
 
 /* Bootstrap Utility Color Class Overrides to match design system */
@@ -471,7 +499,7 @@ pre {
 }
 
 body.page-update .card-top span {
-    background: rgba(150, 71, 52, 0.15);
+    background: rgba(var(--accent-rgb), 0.15);
     color: var(--mod-update);
 }
 
@@ -538,17 +566,17 @@ button:hover {
 }
 
 .delete-btn:hover {
-    background: #B91C1C !important;
-    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35) !important;
+    background: var(--danger-hover) !important;
+    box-shadow: 0 6px 20px rgba(var(--danger-rgb), 0.35) !important;
 }
 
 .drop-btn {
-    background: #7F1D1D !important;
+    background: var(--danger-dark) !important;
 }
 
 .drop-btn:hover {
-    background: #450A0A !important;
-    box-shadow: 0 6px 20px rgba(127, 29, 29, 0.4) !important;
+    background: var(--danger-darker) !important;
+    box-shadow: 0 6px 20px rgba(var(--danger-dark-rgb), 0.4) !important;
 }
 
 .danger-badge {
@@ -561,13 +589,13 @@ button:hover {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 1px;
-    background: rgba(239, 68, 68, 0.08);
-    color: #EF4444;
-    border: 1px solid rgba(239, 68, 68, 0.15);
+    background: rgba(var(--danger-rgb), 0.08);
+    color: var(--danger);
+    border: 1px solid rgba(var(--danger-rgb), 0.15);
 }
 
 .danger-card {
-    border: 1px solid rgba(239, 68, 68, 0.25) !important;
+    border: 1px solid rgba(var(--danger-rgb), 0.25) !important;
 }
 
 .search-btn {
@@ -606,7 +634,7 @@ button:hover {
 }
 
 .hero-content .tag {
-    background: linear-gradient(135deg, rgba(15, 164, 175, 0.15), rgba(2, 73, 80, 0.15));
+    background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.15), rgba(var(--primary-dark-rgb), 0.15));
     color: var(--primary);
     padding: 8px 18px;
     border-radius: 30px;
@@ -663,7 +691,7 @@ button:hover {
 
 .primary-btn:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 28px rgba(15, 164, 175, 0.4);
+    box-shadow: 0 8px 28px rgba(var(--primary-rgb), 0.4);
 }
 
 .secondary-btn {
@@ -764,7 +792,7 @@ button:hover {
     width: 400px;
     height: 400px;
     border-radius: 50%;
-    background: rgba(15, 164, 175, 0.06);
+    background: rgba(var(--primary-rgb), 0.06);
     top: -150px;
     right: -100px;
 }
@@ -775,13 +803,13 @@ button:hover {
     width: 200px;
     height: 200px;
     border-radius: 50%;
-    background: rgba(15, 164, 175, 0.04);
+    background: rgba(var(--primary-rgb), 0.04);
     bottom: -80px;
     left: 5%;
 }
 
 .query-tag {
-    background: rgba(15, 164, 175, 0.15);
+    background: rgba(var(--primary-rgb), 0.15);
     color: var(--secondary);
     padding: 6px 16px;
     border-radius: 30px;
@@ -972,7 +1000,7 @@ button:hover {
 }
 
 .live-badge {
-    background: rgba(16, 185, 129, 0.1);
+    background: rgba(var(--success-rgb), 0.1);
     color: var(--success);
     padding: 6px 14px;
     border-radius: 30px;
@@ -1409,22 +1437,22 @@ button:hover {
 /* Colors for widgets themed to professional airline blues */
 .stat-widget.purple .stat-icon {
     background: linear-gradient(135deg, var(--primary), var(--primary-light));
-    box-shadow: 0 8px 20px -6px rgba(15, 164, 175, 0.3);
+    box-shadow: 0 8px 20px -6px rgba(var(--primary-rgb), 0.3);
 }
 
 .stat-widget.pink .stat-icon {
     background: linear-gradient(135deg, var(--secondary), var(--accent));
-    box-shadow: 0 8px 20px -6px rgba(150, 71, 52, 0.3);
+    box-shadow: 0 8px 20px -6px rgba(var(--accent-rgb), 0.3);
 }
 
 .stat-widget.green .stat-icon {
     background: linear-gradient(135deg, var(--accent), var(--primary));
-    box-shadow: 0 8px 20px -6px rgba(150, 71, 52, 0.3);
+    box-shadow: 0 8px 20px -6px rgba(var(--accent-rgb), 0.3);
 }
 
 .stat-widget.orange .stat-icon {
     background: linear-gradient(135deg, var(--primary-light), var(--secondary));
-    box-shadow: 0 8px 20px -6px rgba(15, 164, 175, 0.3);
+    box-shadow: 0 8px 20px -6px rgba(var(--primary-rgb), 0.3);
 }
 
 @media(max-width: 1200px) {
